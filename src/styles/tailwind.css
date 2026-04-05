@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --void: #0A0712;
+  --purple: #8B5CF6;
+  --purple-dim: rgba(139, 92, 246, 0.15);
+  --purple-glow: rgba(139, 92, 246, 0.4);
+  --amber: #F59E0B;
+  --amber-dim: rgba(245, 158, 11, 0.15);
+  --slate: #1E1B2E;
+  --slate-border: #2D2847;
+  --silver: #9CA3AF;
+  --silver-dim: #6B7280;
+  --white: #F9FAFB;
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--void);
+}
+
+body {
+  background-color: var(--void);
+  color: var(--silver);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb { background: var(--purple-glow); border-radius: 2px; }
+
+/* Star glow animation */
+@keyframes starFill {
+  0% { opacity: 0.15; filter: drop-shadow(0 0 0px var(--purple)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 12px var(--purple)) drop-shadow(0 0 24px var(--purple-glow)); }
+  100% { opacity: 1; filter: drop-shadow(0 0 8px var(--purple)) drop-shadow(0 0 16px var(--purple-glow)); }
+}
+
+@keyframes starPulse {
+  0%, 100% { filter: drop-shadow(0 0 8px var(--purple)) drop-shadow(0 0 16px var(--purple-glow)); }
+  50% { filter: drop-shadow(0 0 14px var(--purple)) drop-shadow(0 0 30px var(--purple-glow)); }
+}
+
+@keyframes particleDrift {
+  0% { transform: translateY(0px) translateX(0px); opacity: 0.3; }
+  33% { transform: translateY(-12px) translateX(6px); opacity: 0.6; }
+  66% { transform: translateY(-6px) translateX(-8px); opacity: 0.4; }
+  100% { transform: translateY(0px) translateX(0px); opacity: 0.3; }
+}
+
+@keyframes gridLinePulse {
+  0%, 100% { opacity: 0.04; }
+  50% { opacity: 0.09; }
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gaugeArc {
+  from { stroke-dashoffset: 220; }
+  to { stroke-dashoffset: 66; }
+}
+
+@keyframes sparklineDraw {
+  from { stroke-dashoffset: 300; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes blinkCursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes reviewTick {
+  0% { transform: translateY(0); opacity: 1; }
+  80% { transform: translateY(-20px); opacity: 0; }
+  81% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes stickySlideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes purplePing {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes liveDot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.star-filled {
+  animation: starFill 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, starPulse 3s ease-in-out infinite 0.6s;
+}
+
+.card-reveal {
+  animation: cardReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0;
+}
+
+.gauge-arc-animate {
+  animation: gaugeArc 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.sparkline-draw {
+  animation: sparklineDraw 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cursor-blink {
+  animation: blinkCursor 1s step-end infinite;
+}
+
+.live-dot {
+  animation: liveDot 1.4s ease-in-out infinite;
+}
+
+.purple-ping {
+  animation: purplePing 1.8s ease-out infinite;
+}
+
+.sticky-slide-up {
+  animation: stickySlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Card hover glow border */
+.spec-card {
+  border: 1px solid var(--slate-border);
+  background: var(--slate);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.spec-card:hover {
+  border-color: rgba(139, 92, 246, 0.35);
+  box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.1), 0 8px 32px rgba(139, 92, 246, 0.08);
+}
+
+/* Purple text glow */
+.purple-glow-text {
+  color: var(--purple);
+  text-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+}
+
+/* Display font utility */
+.font-display {
+  font-family: var(--font-display) !important;
+}
+
+/* Theme swatch button */
+.theme-btn {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.theme-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+.theme-btn.active {
+  box-shadow: 0 0 0 2px var(--purple);
+}
+
+/* Code block */
+.code-block {
+  background: rgba(0,0,0,0.5);
+  border: 1px solid var(--slate-border);
+  border-radius: 8px;
+}
+
+/* Progress bar */
+@keyframes progressFill {
+  from { width: 0%; }
+  to { width: var(--target-width); }
+}
+
+.progress-fill {
+  animation: progressFill 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Particle */
+.particle {
+  animation: particleDrift var(--drift-duration, 4s) ease-in-out infinite;
+  animation-delay: var(--drift-delay, 0s);
+}
+
+/* Grid line pulse */
+.grid-line {
+  animation: gridLinePulse 3s ease-in-out infinite;
+}
